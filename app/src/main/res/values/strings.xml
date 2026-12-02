@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Noticias UTEQ</string>
+    <string name="menu_noticias">Noticias</string>
+    <string name="menu_videos">Videos</string>
+    <string name="menu_revistas">Revistas</string>
+    <string name="publicada_el">Publicada el: %1$s</string>
+    <string name="publicado_el">Publicado el: %1$s</string>
+    <string name="anio_mes">Año: %1$s Mes %2$s</string>
+    <string name="pie">UTEQ 2026</string>
+    <string name="reintentar">Reintentar</string>
+    <string name="sin_datos">No hay registros en la tabla.</string>
+    <string name="error_carga">No se pudo cargar la información.\n%1$s</string>
+    <string name="desc_logo">Logo UTEQ</string>
+    <string name="desc_portada">Imagen de portada</string>
+</resources>

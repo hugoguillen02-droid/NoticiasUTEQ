@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="uteq_verde">#1E7B34</color>
+    <color name="uteq_verde_oscuro">#145A25</color>
+    <color name="uteq_verde_claro">#4CAF50</color>
+    <color name="uteq_amarillo">#C9B800</color>
+    <color name="texto_titulo">#5F5F5F</color>
+    <color name="texto_secundario">#666666</color>
+    <color name="enlace">#5A4FC8</color>
+    <color name="icono_azul">#5C6BC0</color>
+    <color name="divisor">#DDDDDD</color>
+    <color name="fondo">#FFFFFF</color>
+    <color name="fondo_revista">#FCF7FC</color>
+    <color name="blanco">#FFFFFF</color>
+</resources>
