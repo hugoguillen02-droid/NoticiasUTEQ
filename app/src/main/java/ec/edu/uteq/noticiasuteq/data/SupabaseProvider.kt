@@ -12,8 +12,8 @@ import io.github.jan.supabase.postgrest.Postgrest
  */
 object SupabaseProvider {
 
-    private const val SUPABASE_URL = "https://TU-PROYECTO.supabase.co"
-    private const val SUPABASE_KEY = "TU_ANON_KEY"
+    private const val SUPABASE_URL = "https://kmecijtwbnidsjmfkvlw.supabase.co"
+    private const val SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttZWNpanR3Ym5pZHNqbWZrdmx3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkzNzM1ODgsImV4cCI6MjA5NDk0OTU4OH0.eEsSgW7rTbDtq7XPlxpmMudFIBw9vDn0RkyP6aAdObs"
 
     val client: SupabaseClient by lazy {
         createSupabaseClient(
