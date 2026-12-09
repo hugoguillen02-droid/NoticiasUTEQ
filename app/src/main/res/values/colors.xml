@@ -17,4 +17,5 @@
     <color name="fondo_pantalla">#F3F8F4</color>
     <color name="borde_tarjeta">#DCEBDF</color>
     <color name="negro">#000000</color>
+    <color name="uteq_amarillo_claro">#FFE082</color>
 </resources>

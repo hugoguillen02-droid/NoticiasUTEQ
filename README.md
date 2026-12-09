@@ -12,50 +12,59 @@ Autor: Cristian Gabriel Zambrano Vega
 
 ## Qué hace la app
 
-La app se maneja con la barra inferior, que tiene cuatro pestañas.
+Al abrir la app se muestran las **revistas científicas** de la UTEQ. Desde ahí se navega a sus ediciones y a sus artículos. El botón *Noticias y videos* del encabezado abre la sección de noticias, videos y revista mensual.
 
-| Pestaña | Origen de los datos | Qué muestra |
+| Sección | Origen de los datos | Qué muestra |
 |---|---|---|
+| Revistas científicas | API REST de la UTEQ con Volley | Revistas → ediciones → artículos (resumen, HTML y PDF) |
 | Noticias | Supabase, tabla `noticias` | Las 10 noticias más recientes con categoría, titular, portada, fecha y enlace |
 | Videos | Supabase, tabla `videos_youtube` | Los 10 últimos resúmenes semanales. **El video se reproduce dentro de la app** |
-| Revistas | Supabase, tabla `revistas` | Las 10 últimas ediciones de la revista mensual con enlace al PDF |
-| Científicas | API REST de la UTEQ (Volley) | Revistas científicas → ediciones → artículos |
+| Revista mensual | Supabase, tabla `revistas` | Las 10 últimas ediciones de la revista mensual con enlace al PDF |
 
 ## Revistas científicas (Volley + RecyclerView)
 
+Se implementó siguiendo el taller guiado *API REST en Kotlin*: un servicio REST común, tres modelos, tres plantillas de tarjeta, tres adaptadores y tres pantallas.
+
 ### Servicios web consumidos
 
-| Servicio | Parámetro | Devuelve |
+| Servicio | Parámetro | Campos que se usan |
 |---|---|---|
-| `https://revistas.uteq.edu.ec/ws/journals.php` | ninguno | Revistas: `journal_id`, `name`, `abbreviation`, `description`, `portada` |
-| `https://revistas.uteq.edu.ec/ws/issues.php?j_id={journal_id}` | id de la revista | Ediciones: `issue_id`, `volume`, `number`, `year`, `date_published`, `doi`, `cover` |
-| `https://revistas.uteq.edu.ec/ws/pubs.php?i_id={issue_id}` | id de la edición | Artículos: `title`, `section`, `doi`, `abstract`, `authors`, `keywords`, `galeys` (PDF, HTML) |
+| `https://revistas.uteq.edu.ec/ws/journals.php` | ninguno | `journal_id`, `name`, `abbreviation`, `portada`, `description` |
+| `https://revistas.uteq.edu.ec/ws/issues.php?j_id={journal_id}` | id de la revista | `issue_id`, `title`, `volume`, `number`, `year`, `date_published`, `doi`, `cover` |
+| `https://revistas.uteq.edu.ec/ws/pubs.php?i_id={issue_id}` | id de la edición | `title`, `section`, `authors`, `date_published`, `doi`, `abstract`, `galeys` |
 
-### Flujo de navegación
+### Navegación
 
 ```
-RevistasCientificasFragment ──Intent(journal_id)──▶ EdicionesActivity ──Intent(issue_id)──▶ ArticulosActivity
-   journals.php                                       issues.php?j_id=…                         pubs.php?i_id=…
-                                                                                                  │
-                                                                         Ver HTML ─▶ ContenidoHtmlActivity (WebView)
-                                                                         Descargar PDF ─▶ DownloadManager
+RevistasActivity ──journal_id──▶ IssuesActivity ──issue_id──▶ PubsActivity ──┬─▶ HtmlActivity (visor web)
+  journals.php                   issues.php?j_id=…            pubs.php?i_id=…  └─▶ DownloadManager (PDF)
 ```
 
-Los identificadores no están fijos en el código: cada pantalla recibe el `journal_id` o el `issue_id` de la tarjeta que tocó el usuario, a través de los extras del `Intent`. Así se puede navegar por cualquier revista y cualquier edición.
+`journal_id` e `issue_id` se leen del JSON del elemento que el usuario toca y viajan por `Intent`. No hay identificadores fijos en el código: se puede navegar por cualquier revista y cualquier edición.
+
+### Relación entre archivos
+
+| Modelo | Plantilla XML | Adaptador | Activity |
+|---|---|---|---|
+| `Revista.kt` | `item_revista.xml` | `RevistaAdapter.kt` | `RevistasActivity.kt` |
+| `Issue.kt` | `item_issue.xml` | `IssueAdapter.kt` | `IssuesActivity.kt` |
+| `Publicacion.kt` | `item_pub.xml` | `PublicacionAdapter.kt` | `PubsActivity.kt` |
+
+**Compartidos:** `Api.kt` + `Pantalla.kt` + `activity_lista.xml` + `Enlaces.kt`
+
+- **`Api.kt`**: objeto con una sola `RequestQueue` de Volley para las tres pantallas. Hace la petición GET, quita el BOM, lee la respuesta en UTF-8, construye el `JSONArray` y convierte cada error (tiempo agotado, sin conexión, 401/403, error del servidor, JSON inválido) en un mensaje claro. Cada Activity usa su propia etiqueta para cancelar sus peticiones al cerrarse.
+- **`Pantalla.kt`**: `configurarLista()` prepara el layout común: título, `RecyclerView` con `LinearLayoutManager`, el texto de estado que vuelve a consultar al tocarlo y los márgenes de las barras del sistema.
+- **`Enlaces.kt`**: `seguro()` solo acepta enlaces HTTPS del dominio `revistas.uteq.edu.ec`. `descargar()` cambia `/article/view/` por `/article/download/` y baja el PDF con `DownloadManager` a la carpeta Descargas.
+- **`Publicacion.kt`**: une los nombres del arreglo `authors` y busca el PDF y el HTML dentro de `galeys` por su campo `label`, no por su posición.
+- **`HtmlActivity.kt`**: muestra la galerada HTML en un `WebView` con JavaScript y acceso a archivos deshabilitados, sin salir del dominio permitido.
 
 ### Pantallas
 
-1. **Listado de revistas**: portada, nombre, sigla y descripción de cada revista, con el botón *Ver ediciones disponibles*.
-2. **Listado de ediciones**: portada, volumen, número, año, fecha de publicación y DOI de cada edición, con el botón *Ver artículos científicos*.
-3. **Listado de artículos**: sección, título, autores, fecha y DOI. Cada tarjeta permite desplegar el **resumen** y las palabras clave, abrir el **contenido HTML** dentro de la app y **descargar el PDF** cuando están disponibles.
+1. **Revistas**: portada, sigla, nombre y descripción. Tocar la tarjeta abre sus ediciones.
+2. **Ediciones**: portada, volumen, número, año, fecha y DOI. Tocar la tarjeta abre sus artículos.
+3. **Artículos**: sección, título, autores, fecha y DOI. Tocar la tarjeta muestra el **resumen**. Los botones **PDF** y **HTML** solo se activan si el artículo tiene ese formato.
 
-### Arquitectura
-
-- **Modelos de datos** (`revistas/data/ModelosRevistas.kt`): `Journal`, `Edicion`, `Articulo`, `Autor` y `Galeria`. Cada modelo se construye desde el `JSONObject` que devuelve la API.
-- **Servicio común de Volley** (`revistas/data/VolleyService.kt`): una sola `RequestQueue` para toda la app (patrón singleton). Las tres pantallas llaman al mismo método `obtenerLista()`, así no se repite código. La petición lee la respuesta en UTF-8 para que las tildes y la ñ se vean bien, y traduce cada error de Volley a un mensaje claro.
-- **Adaptadores independientes** (`JournalAdapter`, `EdicionAdapter`, `ArticuloAdapter`): cada uno con su propio `ViewHolder` y diseño XML de tarjeta (`MaterialCardView`). Las imágenes se cargan con **Glide**.
-- **Manejo de errores** (`EstadoPantalla`): muestra *Cargando…*, el mensaje de sin conexión, de servidor lento o de sin resultados, con el botón **Reintentar**. El contador de cada lista también sirve para actualizar al tocarlo.
-- Las peticiones se cancelan cuando el usuario cierra la pantalla.
+Cada pantalla muestra *Cargando…*, la cantidad de resultados, *Sin resultados* o el error, siempre con la opción de tocar para reintentar.
 
 ## Videos dentro de la app
 
@@ -63,30 +72,26 @@ Al tocar la portada o el enlace de un video se abre `VideoActivity`, que reprodu
 
 ## Tecnologías
 
-Kotlin, Android SDK (minSdk 24, targetSdk 35), Volley 1.2.1, RecyclerView, Glide 4.16, Material Components 3, ViewBinding, supabase-kt 3.0.3 con Postgrest y Ktor.
+Kotlin, Android SDK (minSdk 24, targetSdk 35), Volley 1.2.1, RecyclerView 1.4, Glide 4.16, Material Components 3 (MaterialCardView y botones delineados), ViewBinding, supabase-kt 3.0.3 con Postgrest y Ktor.
 
 ## Estructura
 
 ```
 app/src/main/java/ec/edu/uteq/noticiasuteq/
-├── MainActivity.kt                 barra inferior y cambio de pestañas
-├── data/                           Supabase: noticias, videos y revista mensual
+├── revistas/                       revistas científicas (API REST + Volley)
+│   ├── Revista.kt · Issue.kt · Publicacion.kt        modelos
+│   ├── Api.kt · Pantalla.kt · Enlaces.kt             compartidos
+│   ├── RevistaAdapter.kt · IssueAdapter.kt · PublicacionAdapter.kt
+│   └── RevistasActivity.kt · IssuesActivity.kt · PubsActivity.kt · HtmlActivity.kt
+├── MainActivity.kt                 noticias, videos y revista mensual (barra inferior)
+├── data/                           conexión y consultas a Supabase
 ├── ui/                             fragmentos con ListView y adaptadores de Supabase
-├── revistas/
-│   ├── data/
-│   │   ├── ModelosRevistas.kt      Journal, Edicion, Articulo, Autor, Galeria
-│   │   └── VolleyService.kt        servicio común de Volley y URLs de la API
-│   └── ui/
-│       ├── RevistasCientificasFragment.kt   pantalla 1: revistas
-│       ├── EdicionesActivity.kt             pantalla 2: ediciones
-│       ├── ArticulosActivity.kt             pantalla 3: artículos
-│       ├── ContenidoHtmlActivity.kt         lectura del HTML del artículo
-│       ├── JournalAdapter.kt / EdicionAdapter.kt / ArticuloAdapter.kt
-│       └── Comunes.kt              estados de carga/error, cabecera y utilidades
-└── video/
-    └── VideoActivity.kt            reproductor de YouTube dentro de la app
+└── video/VideoActivity.kt          reproductor de YouTube dentro de la app
+app/src/main/res/layout/
+├── activity_lista.xml              pantalla común de las tres listas
+├── item_revista.xml · item_issue.xml · item_pub.xml
+└── activity_html.xml               visor HTML
 supabase/                           scripts SQL de tablas y datos
-docs/                               imágenes del README
 ```
 
 ## Cómo ponerla a funcionar

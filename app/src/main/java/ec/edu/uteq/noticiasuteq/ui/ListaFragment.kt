@@ -90,6 +90,6 @@ class VideosFragment : ListaFragment<ec.edu.uteq.noticiasuteq.data.VideoYoutube>
 
 class RevistasFragment : ListaFragment<ec.edu.uteq.noticiasuteq.data.Revista>() {
     override val layoutCabecera = R.layout.cabecera_youtube
-    override fun crearAdapter() = RevistaAdapter(requireContext())
+    override fun crearAdapter() = RevistaMensualAdapter(requireContext())
     override suspend fun consultar() = UteqRepository.obtenerRevistas()
 }

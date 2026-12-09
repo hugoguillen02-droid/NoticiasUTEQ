@@ -117,8 +117,8 @@ class VideoAdapter(context: Context) :
 
 // ---------------- Revistas ----------------
 
-class RevistaAdapter(context: Context) :
-    ListaAdapter<Revista, RevistaAdapter.Holder>(context, R.layout.item_revista) {
+class RevistaMensualAdapter(context: Context) :
+    ListaAdapter<Revista, RevistaMensualAdapter.Holder>(context, R.layout.item_revista_mensual) {
 
     class Holder(v: View) {
         val portada: ImageView = v.findViewById(R.id.imgPortada)

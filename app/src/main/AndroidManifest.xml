@@ -12,8 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.NoticiasUTEQ">
 
+        <!-- Revistas científicas (API REST de la UTEQ con Volley) -->
+        <activity android:name=".revistas.HtmlActivity" android:exported="false" />
+        <activity android:name=".revistas.PubsActivity" android:exported="false" />
+        <activity android:name=".revistas.IssuesActivity" android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".revistas.RevistasActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -21,15 +25,8 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".revistas.ui.EdicionesActivity"
-            android:exported="false" />
-        <activity
-            android:name=".revistas.ui.ArticulosActivity"
-            android:exported="false" />
-        <activity
-            android:name=".revistas.ui.ContenidoHtmlActivity"
-            android:exported="false" />
+        <!-- Noticias, videos y revista mensual (Supabase) -->
+        <activity android:name=".MainActivity" android:exported="false" />
         <activity
             android:name=".video.VideoActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"

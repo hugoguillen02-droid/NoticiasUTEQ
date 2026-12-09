@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import ec.edu.uteq.noticiasuteq.databinding.ActivityMainBinding
-import ec.edu.uteq.noticiasuteq.revistas.ui.RevistasCientificasFragment
 import ec.edu.uteq.noticiasuteq.ui.NoticiasFragment
 import ec.edu.uteq.noticiasuteq.ui.RevistasFragment
 import ec.edu.uteq.noticiasuteq.ui.VideosFragment
@@ -23,7 +22,6 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_noticias -> mostrar(NoticiasFragment())
                 R.id.nav_videos -> mostrar(VideosFragment())
                 R.id.nav_revistas -> mostrar(RevistasFragment())
-                R.id.nav_cientificas -> mostrar(RevistasCientificasFragment())
                 else -> return@setOnItemSelectedListener false
             }
             true

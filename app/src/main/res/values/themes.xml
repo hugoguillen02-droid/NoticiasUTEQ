@@ -14,13 +14,39 @@
         <item name="android:layout_marginEnd">12dp</item>
     </style>
 
-    <!-- Botón verde claro con flecha, usado en las tarjetas de revistas y ediciones -->
-    <style name="BotonTarjeta" parent="Widget.Material3.Button.TonalButton">
-        <item name="backgroundTint">@color/uteq_verde_suave</item>
+    <!-- Texto de acción al pie de las tarjetas: "Ver ediciones ›", "Ver artículos ›" -->
+    <style name="AccionTarjeta">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:background">@drawable/fondo_chip</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingBottom">6dp</item>
         <item name="android:textColor">@color/uteq_verde_oscuro</item>
         <item name="android:textSize">13sp</item>
-        <item name="icon">@drawable/ic_flecha_derecha</item>
-        <item name="iconGravity">end</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Fila de dato con ícono a la izquierda (fecha, DOI, autores) -->
+    <style name="DatoConIcono">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">5dp</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">#59675C</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- Botones delineados PDF y HTML -->
+    <style name="BotonFormato" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/uteq_verde</item>
         <item name="iconTint">@color/uteq_verde</item>
+        <item name="strokeColor">@color/uteq_verde</item>
     </style>
 </resources>

@@ -53,7 +53,7 @@ dependencies {
 
     // Volley para consumir los servicios REST de revistas científicas
     implementation("com.android.volley:volley:1.2.1")
-    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("androidx.recyclerview:recyclerview:1.4.0")
 
     // Glide para cargar imágenes desde Internet
     implementation("com.github.bumptech.glide:glide:4.16.0")
