@@ -114,4 +114,8 @@ Sin Android Studio también se puede: cada push a `main` corre el workflow [`bui
 
 ## Capturas
 
-Las capturas de las pantallas en funcionamiento van en `docs/`.
+### Pantalla 1: Revistas científicas
+
+<img src="docs/captura_revistas.jpg" alt="Listado de revistas científicas de la UTEQ" width="300">
+
+Listado de las 3 revistas que devuelve `journals.php`, cada una con su portada, sigla, nombre y descripción.
