@@ -103,7 +103,9 @@ Las revistas científicas no necesitan configuración: se leen directamente de l
 
 Con Android Studio basta con abrir la carpeta y darle a Run.
 
-Sin Android Studio también se puede: cada push a `main` corre el workflow [`build-apk.yml`](.github/workflows/build-apk.yml), que compila el APK de depuración. Se descarga desde la pestaña Actions, en Artifacts, con el nombre `NoticiasUTEQ-apk`.
+Sin Android Studio también se puede: cada push a `main` corre el workflow [`build-apk.yml`](.github/workflows/build-apk.yml), que compila el APK de depuración y lo publica en la sección **Releases** del repositorio.
+
+**Descargar el APK:** [NoticiasUTEQ.apk (última versión)](https://github.com/hugoguillen02-droid/NoticiasUTEQ/releases/latest/download/NoticiasUTEQ.apk)
 
 ## Capturas
 

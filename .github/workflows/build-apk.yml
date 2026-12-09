@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,9 +27,21 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk NoticiasUTEQ.apk
 
-      - name: Publicar APK
+      - name: Publicar APK en Actions
         uses: actions/upload-artifact@v4
         with:
           name: NoticiasUTEQ-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: NoticiasUTEQ.apk
+
+      # Deja el APK en la sección Releases del repositorio, con un enlace
+      # directo que se puede abrir desde el celular sin iniciar sesión.
+      - name: Publicar APK en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.${{ github.run_number }}
+          name: Noticias UTEQ v2.0.${{ github.run_number }}
+          body: APK de depuración compilado automáticamente desde el commit ${{ github.sha }}.
+          files: NoticiasUTEQ.apk
+          make_latest: true
