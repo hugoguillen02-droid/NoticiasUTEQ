@@ -13,4 +13,14 @@
         <item name="android:layout_height">32dp</item>
         <item name="android:layout_marginEnd">12dp</item>
     </style>
+
+    <!-- Botón verde claro con flecha, usado en las tarjetas de revistas y ediciones -->
+    <style name="BotonTarjeta" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">@color/uteq_verde_suave</item>
+        <item name="android:textColor">@color/uteq_verde_oscuro</item>
+        <item name="android:textSize">13sp</item>
+        <item name="icon">@drawable/ic_flecha_derecha</item>
+        <item name="iconGravity">end</item>
+        <item name="iconTint">@color/uteq_verde</item>
+    </style>
 </resources>

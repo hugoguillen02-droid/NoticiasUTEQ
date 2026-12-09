@@ -14,6 +14,7 @@ import ec.edu.uteq.noticiasuteq.R
 import ec.edu.uteq.noticiasuteq.data.Noticia
 import ec.edu.uteq.noticiasuteq.data.Revista
 import ec.edu.uteq.noticiasuteq.data.VideoYoutube
+import ec.edu.uteq.noticiasuteq.video.VideoActivity
 
 /** Base común para los tres adaptadores personalizados del ListView. */
 abstract class ListaAdapter<T, VH>(
@@ -103,9 +104,13 @@ class VideoAdapter(context: Context) :
     override fun enlazar(holder: Holder, item: VideoYoutube) {
         holder.titulo.text = item.titulo?.trim()
         holder.fecha.text = context.getString(R.string.publicado_el, item.fechaPublicacion ?: "-")
+        // El enlace y la portada abren el video dentro de la app
         holder.enlace.comoEnlace(item.url)
-        // La portada también abre el video
-        holder.portada.setOnClickListener { abrirEnlace(context, item.url) }
+        val reproducir = View.OnClickListener {
+            VideoActivity.abrir(context, item.url, item.titulo?.trim(), item.fechaPublicacion)
+        }
+        holder.enlace.setOnClickListener(reproducir)
+        holder.portada.setOnClickListener(reproducir)
         cargarImagen(item.imagen, holder.portada)
     }
 }

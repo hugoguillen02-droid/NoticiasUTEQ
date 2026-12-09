@@ -12,8 +12,8 @@ android {
         applicationId = "ec.edu.uteq.noticiasuteq"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0"
     }
 
     buildTypes {
@@ -50,6 +50,10 @@ dependencies {
     implementation(platform("io.github.jan-tennert.supabase:bom:3.0.3"))
     implementation("io.github.jan-tennert.supabase:postgrest-kt")
     implementation("io.ktor:ktor-client-android:3.0.3")
+
+    // Volley para consumir los servicios REST de revistas científicas
+    implementation("com.android.volley:volley:1.2.1")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
 
     // Glide para cargar imágenes desde Internet
     implementation("com.github.bumptech.glide:glide:4.16.0")

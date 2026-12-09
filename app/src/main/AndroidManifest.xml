@@ -20,5 +20,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".revistas.ui.EdicionesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".revistas.ui.ArticulosActivity"
+            android:exported="false" />
+        <activity
+            android:name=".revistas.ui.ContenidoHtmlActivity"
+            android:exported="false" />
+        <activity
+            android:name=".video.VideoActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="false"
+            android:hardwareAccelerated="true" />
     </application>
 </manifest>
