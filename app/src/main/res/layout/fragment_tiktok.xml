@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fragment TikTok: fondo oscuro, estilo de la red social, y botón a la cuenta de la UTEQ -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <ImageView
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:contentDescription="TikTok"
+        android:src="@drawable/ic_tiktok"
+        app:tint="@color/blanco" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/tiktok_usuario"
+        android:textColor="@color/blanco"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:text="@string/tiktok_descripcion"
+        android:textColor="#BDBDBD"
+        android:textSize="15sp" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
+
+        <TextView style="@style/EtiquetaTiktok" android:text="#UTEQ" android:textColor="#25F4EE" />
+        <TextView style="@style/EtiquetaTiktok" android:text="#Quevedo" android:textColor="#FE2C55" />
+        <TextView style="@style/EtiquetaTiktok" android:text="#VidaU" android:textColor="#25F4EE" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAbrirTiktok"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="28dp"
+        android:backgroundTint="#FE2C55"
+        android:text="@string/tiktok_boton"
+        android:textColor="@color/blanco"
+        android:textSize="16sp"
+        app:cornerRadius="12dp" />
+</LinearLayout>

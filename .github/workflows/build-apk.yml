@@ -40,8 +40,8 @@ jobs:
       - name: Publicar APK en Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.${{ github.run_number }}
-          name: Noticias UTEQ v2.0.${{ github.run_number }}
+          tag_name: v3.0.${{ github.run_number }}
+          name: Noticias UTEQ v3.0.${{ github.run_number }}
           body: APK de depuración compilado automáticamente desde el commit ${{ github.sha }}.
           files: NoticiasUTEQ.apk
           make_latest: true

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fragment Inicio: bienvenida con logo y accesos directos -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_marginTop="12dp"
+            android:contentDescription="@string/desc_logo"
+            android:src="@drawable/escudo_uteq" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/inicio_bienvenida"
+            android:textColor="@color/uteq_verde_oscuro"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/inicio_descripcion"
+            android:textColor="@color/texto_secundario"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/inicio_accesos"
+            android:textColor="@color/uteq_verde_oscuro"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnIrNoticias"
+            style="@style/AccesoInicio"
+            android:text="@string/menu_noticias_uteq"
+            app:icon="@drawable/ic_noticias" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnIrVideos"
+            style="@style/AccesoInicio"
+            android:text="@string/menu_videos_uteq"
+            app:icon="@drawable/ic_videos" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnIrCientificas"
+            style="@style/AccesoInicio"
+            android:text="@string/revistas_cientificas"
+            app:icon="@drawable/ic_ciencia" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="@string/inicio_ayuda"
+            android:textColor="@color/texto_secundario"
+            android:textSize="13sp"
+            android:textStyle="italic" />
+    </LinearLayout>
+</ScrollView>

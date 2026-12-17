@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Opciones del menú lateral. checkableBehavior="single" deja marcada solo la opción activa -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_inicio"
+            android:icon="@drawable/ic_home"
+            android:title="@string/menu_inicio" />
+        <item
+            android:id="@+id/nav_clientes"
+            android:icon="@drawable/ic_person"
+            android:title="@string/menu_clientes" />
+        <item
+            android:id="@+id/nav_productos"
+            android:icon="@drawable/ic_inventory"
+            android:title="@string/menu_productos" />
+        <item
+            android:id="@+id/nav_noticias"
+            android:icon="@drawable/ic_noticias"
+            android:title="@string/menu_noticias_uteq" />
+        <item
+            android:id="@+id/nav_revistas"
+            android:icon="@drawable/ic_revistas"
+            android:title="@string/menu_revistas_uteq" />
+        <item
+            android:id="@+id/nav_videos"
+            android:icon="@drawable/ic_videos"
+            android:title="@string/menu_videos_uteq" />
+        <item
+            android:id="@+id/nav_tiktok"
+            android:icon="@drawable/ic_tiktok"
+            android:title="@string/menu_tiktok_uteq" />
+    </group>
+
+    <item android:title="@string/menu_mas">
+        <menu>
+            <item
+                android:id="@+id/nav_cientificas"
+                android:icon="@drawable/ic_ciencia"
+                android:title="@string/revistas_cientificas" />
+        </menu>
+    </item>
+</menu>

@@ -49,4 +49,27 @@
         <item name="iconTint">@color/uteq_verde</item>
         <item name="strokeColor">@color/uteq_verde</item>
     </style>
+
+    <!-- Botones de acceso rápido de la pantalla Inicio -->
+    <style name="AccesoInicio" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textColor">@color/uteq_verde_oscuro</item>
+        <item name="iconTint">@color/uteq_verde</item>
+        <item name="strokeColor">@color/borde_tarjeta</item>
+        <item name="backgroundTint">@color/blanco</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- Etiquetas tipo hashtag del fragment TikTok -->
+    <style name="EtiquetaTiktok">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">6dp</item>
+        <item name="android:layout_marginEnd">6dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>

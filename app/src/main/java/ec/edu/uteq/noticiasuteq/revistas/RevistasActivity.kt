@@ -1,16 +1,12 @@
 package ec.edu.uteq.noticiasuteq.revistas
 
 import android.annotation.SuppressLint
-import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import ec.edu.uteq.noticiasuteq.MainActivity
 import ec.edu.uteq.noticiasuteq.R
 
 /**
- * Paso 14. Pantalla 1 (launcher): listado de revistas científicas.
+ * Paso 14. Pantalla 1: listado de revistas científicas.
  * GET journals.php -> JSONObject -> Revista -> RevistaAdapter -> RecyclerView
  */
 class RevistasActivity : AppCompatActivity() {
@@ -20,17 +16,11 @@ class RevistasActivity : AppCompatActivity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
+        // Se abre desde la opción "Revistas científicas" del menú lateral
         configurarLista(
             titulo = getString(R.string.revistas_cientificas),
-            adaptador = adaptador,
-            conRegresar = false
+            adaptador = adaptador
         ) { cargar() }
-
-        // Acceso a las secciones de Noticias, Videos y Revista mensual
-        findViewById<TextView>(R.id.otrasSecciones).apply {
-            visibility = View.VISIBLE
-            setOnClickListener { startActivity(Intent(this@RevistasActivity, MainActivity::class.java)) }
-        }
         cargar()
     }
 

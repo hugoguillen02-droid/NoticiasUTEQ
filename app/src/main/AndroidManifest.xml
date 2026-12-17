@@ -16,17 +16,17 @@
         <activity android:name=".revistas.HtmlActivity" android:exported="false" />
         <activity android:name=".revistas.PubsActivity" android:exported="false" />
         <activity android:name=".revistas.IssuesActivity" android:exported="false" />
+        <activity android:name=".revistas.RevistasActivity" android:exported="false" />
+
+        <!-- Pantalla principal con menú lateral (DrawerLayout + NavigationView) -->
         <activity
-            android:name=".revistas.RevistasActivity"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Noticias, videos y revista mensual (Supabase) -->
-        <activity android:name=".MainActivity" android:exported="false" />
         <activity
             android:name=".video.VideoActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
