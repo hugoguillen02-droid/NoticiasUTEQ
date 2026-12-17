@@ -8,18 +8,54 @@ Aplicación Android en Kotlin que reúne en un solo lugar las noticias, los vide
 - Las revistas científicas, sus ediciones y sus artículos se consultan **en tiempo real** a los servicios web REST de la UTEQ con **Volley**.
 
 Trabajo de la asignatura Sistemas Móviles y Ubicuos, 9no nivel, paralelo B.
-Autor: Cristian Gabriel Zambrano Vega
+Autor: Hugo Isaac Guillén Chévez
+Docente: Cristian Zambrano Vega, PhD
 
 ## Qué hace la app
 
-Al abrir la app se muestran las **revistas científicas** de la UTEQ. Desde ahí se navega a sus ediciones y a sus artículos. El botón *Noticias y videos* del encabezado abre la sección de noticias, videos y revista mensual.
+La app abre en **Inicio** y todas las secciones se eligen desde un menú lateral (☰). El menú tiene siete opciones y un enlace a las revistas científicas.
 
-| Sección | Origen de los datos | Qué muestra |
+| Opción del menú | Fragment | Contenido |
 |---|---|---|
-| Revistas científicas | API REST de la UTEQ con Volley | Revistas → ediciones → artículos (resumen, HTML y PDF) |
-| Noticias | Supabase, tabla `noticias` | Las 10 noticias más recientes con categoría, titular, portada, fecha y enlace |
-| Videos | Supabase, tabla `videos_youtube` | Los 10 últimos resúmenes semanales. **El video se reproduce dentro de la app** |
-| Revista mensual | Supabase, tabla `revistas` | Las 10 últimas ediciones de la revista mensual con enlace al PDF |
+| Inicio | `HomeFragment` | Bienvenida y accesos rápidos |
+| Clientes | `ClientesFragment` | Tarjetas de clientes; el botón *Ver detalles* abre `DetalleFragment` |
+| Productos | `ProductosFragment` | Cuadrícula de artículos de la tienda UTEQ |
+| Noticias UTEQ | `NoticiasFragment` | Las 10 noticias más recientes (Supabase, tabla `noticias`) |
+| Revistas UTEQ | `RevistasFragment` | Revista mensual con enlace al PDF (Supabase, tabla `revistas`) |
+| Videos UTEQ | `VideosFragment` | Resúmenes semanales; el video se reproduce dentro de la app (Supabase, tabla `videos_youtube`) |
+| TikTok UTEQ | `TiktokFragment` | Presentación de la cuenta y botón para abrirla |
+| Revistas científicas | `RevistasActivity` | Revistas, ediciones y artículos desde la API REST de la UTEQ |
+
+## Menú lateral (DrawerLayout + NavigationView)
+
+### Estructura de la pantalla
+
+```
+DrawerLayout (drawer_layout)
+├── LinearLayout (main_content)
+│   ├── MaterialToolbar (toolbar)        título de la sección y botón ☰
+│   └── FrameLayout (content_frame)      aquí se cambian los fragments
+└── NavigationView (nav_view)
+    ├── nav_header.xml                   imagen UTEQ, foto circular y nombre de la app
+    └── drawer_menu.xml                  7 opciones en un grupo checkableBehavior="single"
+```
+
+### Qué produce cada cambio en pantalla
+
+| Lo que se ve | Recurso XML | Instrucción Kotlin (`MainActivity.kt`) |
+|---|---|---|
+| Barra superior con título | `MaterialToolbar` en `activity_main.xml` | `setSupportActionBar(binding.toolbar)` |
+| Botón ☰ que abre y cierra el menú | `DrawerLayout` | `ActionBarDrawerToggle(...)` + `addDrawerListener(toggle)` |
+| Cabecera del menú | `nav_header.xml` (`app:headerLayout`) | se carga sola desde el XML |
+| Opciones del menú | `res/menu/drawer_menu.xml` (`app:menu`) | `navView.setNavigationItemSelectedListener(this)` |
+| Cambio de contenido | `content_frame` | `supportFragmentManager.beginTransaction().replace(R.id.content_frame, fragment).commit()` |
+| Opción activa resaltada | `checkableBehavior="single"` y `color/nav_drawer_item.xml` | `navView.setCheckedItem(id)` |
+| Título de la sección | `MaterialToolbar` | `supportActionBar?.title = item.title` |
+| Menú que se cierra solo | `DrawerLayout` | `drawerLayout.closeDrawer(GravityCompat.START)` |
+| Detalle con flecha ← | `fragment_detalle.xml` | `addToBackStack("detalle")` y `toggle.isDrawerIndicatorEnabled = false` |
+| Atrás cierra primero el menú | | `OnBackPressedCallback` |
+
+Al rotar la pantalla no se vuelve a instalar el fragment de Inicio: solo se crea cuando `savedInstanceState == null`, y el título se guarda en `onSaveInstanceState`.
 
 ## Revistas científicas (Volley + RecyclerView)
 
@@ -72,7 +108,7 @@ Al tocar la portada o el enlace de un video se abre `VideoActivity`, que reprodu
 
 ## Tecnologías
 
-Kotlin, Android SDK (minSdk 24, targetSdk 35), Volley 1.2.1, RecyclerView 1.4, Glide 4.16, Material Components 3 (MaterialCardView y botones delineados), ViewBinding, supabase-kt 3.0.3 con Postgrest y Ktor.
+Kotlin, Android SDK (minSdk 24, targetSdk 35), Volley 1.2.1, RecyclerView 1.4, Glide 4.16, Material Components 3 (MaterialToolbar, NavigationView, MaterialCardView), DrawerLayout, CircleImageView 3.1, ViewBinding, supabase-kt 3.0.3 con Postgrest y Ktor.
 
 ## Estructura
 
@@ -83,11 +119,16 @@ app/src/main/java/ec/edu/uteq/noticiasuteq/
 │   ├── Api.kt · Pantalla.kt · Enlaces.kt             compartidos
 │   ├── RevistaAdapter.kt · IssueAdapter.kt · PublicacionAdapter.kt
 │   └── RevistasActivity.kt · IssuesActivity.kt · PubsActivity.kt · HtmlActivity.kt
-├── MainActivity.kt                 noticias, videos y revista mensual (barra inferior)
+├── MainActivity.kt                 menú lateral y cambio de fragments
+├── menu/                           Home, Clientes, Detalle, Productos y TikTok
+│   └── Cliente.kt                  datos de ejemplo de Clientes
 ├── data/                           conexión y consultas a Supabase
 ├── ui/                             fragmentos con ListView y adaptadores de Supabase
 └── video/VideoActivity.kt          reproductor de YouTube dentro de la app
 app/src/main/res/layout/
+├── activity_main.xml · nav_header.xml       menú lateral
+├── fragment_home.xml · fragment_clientes.xml · fragment_detalle.xml
+├── fragment_productos.xml · fragment_tiktok.xml
 ├── activity_lista.xml              pantalla común de las tres listas
 ├── item_revista.xml · item_issue.xml · item_pub.xml
 └── activity_html.xml               visor HTML
@@ -114,7 +155,9 @@ Sin Android Studio también se puede: cada push a `main` corre el workflow [`bui
 
 ## Capturas
 
-### Pantalla 1: Revistas científicas
+Las capturas del menú lateral y de cada sección se agregan aquí.
+
+### Revistas científicas
 
 <img src="docs/captura_revistas.jpg" alt="Listado de revistas científicas de la UTEQ" width="300">
 
