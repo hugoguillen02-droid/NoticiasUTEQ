@@ -155,7 +155,11 @@ Sin Android Studio también se puede: cada push a `main` corre el workflow [`bui
 
 ## Capturas
 
-Las capturas del menú lateral y de cada sección se agregan aquí.
+### Menú lateral abierto
+
+<img src="docs/captura_menu_lateral.jpg" alt="Menú lateral de la app con la cabecera de la UTEQ y sus opciones" width="300">
+
+Cabecera de `nav_header.xml` con la imagen institucional, la foto circular y el nombre de la app. Debajo están las 7 opciones de `drawer_menu.xml`, con *Revistas UTEQ* resaltada porque es la sección activa, y el submenú *Más* con Revistas científicas.
 
 ### Revistas científicas
 
